@@ -50,6 +50,8 @@ clean-$(1):
 	$$(MAKE) -C $(1) -f $$(MAKEFILE_PATH) clean
 endef
 
+$(foreach p,$(PROJECTS),$(eval $(call PROJECT_template,$(p))))
+
 # `make run <project> [args...]`: the second word is the project, the rest
 # are program arguments. Each is given a no-op rule so make doesn't try to
 # build it as a target.
